@@ -1,0 +1,269 @@
+
+
+
+/* ========== GLOBAL RESET ========== */
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    color: #ffffff;
+    line-height: 1.6;
+    font-size: 16px;
+}
+body {
+    background-attachment: fixed;
+}
+
+
+/* ========== CONTAINER – NO SIDE WHITE LINE ========== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    background: transparent;   /* no extra background */
+    text-align: left;
+}
+
+/* ========== HEADER ========== */
+.blog-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+    padding-bottom: 1rem;
+    text-align: left; 
+}
+.blog-header h1 {
+    font-size: 2rem;
+    background: linear-gradient(45deg, #00ffff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.blog-header p {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+.back-home {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #00ffff;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+.back-home i { margin-right: 5px; }
+
+/* ========== PINNED CARD ========== */
+.pinned-card {
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    transition: 0.3s;
+}
+.pinned-card:hover {
+    border-color: #00ffff;
+    box-shadow: 0 10px 25px rgba(0, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+.pinned-badge {
+    display: inline-block;
+    background: #00ffff20;
+    color: #00ffff;
+    padding: 0.2rem 1rem;
+    border-radius: 40px;
+    font-size: 0.875rem;
+    margin-bottom: 0.8rem;
+}
+.pinned-card h3 {
+    font-size: 1.5rem;
+    color: #00ffff;
+    margin-bottom: 0.5rem;
+}
+.pinned-card p {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+.pinned-card .read-more {
+    color: #00ff88;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ========== TABS – CLEAN, NO UNDERLINE GLITCH ========== */
+.tabs-container {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 14, 27, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 0.5rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+    z-index: 100;
+}
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    color: #ccd6f6;
+    font-weight: 500;
+    transition: 0.2s;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+.tab-btn:hover {
+    background: rgba(0, 255, 255, 0.1);
+    color: white;
+}
+.tab-btn.active {
+    background: #00ffff20;
+    color: #00ffff;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+}
+
+/* ========== POSTS GRID – CONSISTENT CARDS ========== */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+.post-card {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 1.2rem;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.post-card:hover {
+    transform: translateY(-4px);
+    border-color: #00ffff;
+    box-shadow: 0 8px 20px rgba(0, 255, 255, 0.15);
+}
+.post-category {
+    display: inline-block;
+    background: rgba(0, 255, 255, 0.2);
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    color: #00ffff;
+    margin-bottom: 0.8rem;
+    align-self: flex-start;
+}
+.post-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    line-height: 1.3;
+}
+.post-card p {
+    font-size: 0.85rem;
+    color: #dddddd;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+.post-link {
+    color: #00ff88;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 255, 255, 0.2);
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 700px) {
+    .container {
+        padding: 1rem;
+    }
+    .tab-btn {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========== POST PAGE STYLES ========== */
+.post-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+.article-header {
+    border-left: 3px solid #00ffff;
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+.tag-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.tag {
+    background: rgba(0, 255, 255, 0.15);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #00ffff;
+}
+.article-meta {
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    color: #ccc;
+}
+.blog-content h2 {
+    font-size: 1.6rem;
+    margin-top: 2rem;
+    color: #00ffff;
+    border-left: 3px solid #00ff88;
+    padding-left: 1rem;
+}
+.blog-content p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+pre {
+    background: #0d1117;
+    padding: 1rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-left: 3px solid #00ffff;
+}
+code {
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #00ff88;
+}
+
+
