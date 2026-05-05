@@ -1,29 +1,44 @@
-const { poolPromise, sql } = require('../config/db');
+const supabase = require('../config/db');
 
 const getAllBlogs = async (req, res) => {
     try {
-        const pool = await poolPromise;
-        const result = await pool.request()
-            .query(`SELECT id, title, category, excerpt, pinned, 
-                    FORMAT(date, 'yyyy-MM-dd') as date 
-                    FROM Blogs ORDER BY pinned DESC, date DESC`);
-        res.json(result.recordset);
+        console.log("Fetching all blogs...");
+        
+        const { data, error } = await supabase
+            .from('blogs')
+            .select('id, summary, created_at');   // sirf summary
+
+        if (error) {
+            console.error("Supabase error:", error);
+            return res.status(500).json({ error: error.message });
+        }
+
+        console.log("Data from Supabase:", data);
+        
+        // Directly return raw data
+        res.json(data);
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Database error' });
+        console.error("Catch error:", err);
+        res.status(500).json({ error: err.message });
     }
 };
 
 const getBlogById = async (req, res) => {
     const { id } = req.params;
     try {
-        const pool = await poolPromise;
-        const result = await pool.request()
-            .input('id', sql.Int, id)
-            .query('SELECT * FROM Blogs WHERE id = @id');
-        if (result.recordset.length === 0)
-            return res.status(404).json({ error: 'Blog not found' });
-        res.json(result.recordset[0]);
+        const { data, error } = await supabase
+            .from('blogs')
+            .select('id, summary, content, created_at')
+            .eq('id', id)
+            .single();
+
+        if (error) {
+            if (error.code === 'PGRST116')
+                return res.status(404).json({ error: 'Blog not found' });
+            throw error;
+        }
+
+        res.json(data);
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Database error' });

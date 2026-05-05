@@ -1,26 +1,24 @@
-const sql = require('mssql');
+const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
-const dbConfig = {
-    server: process.env.DB_SERVER,
-    database: process.env.DB_DATABASE,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    options: {
-        encrypt: false,
-        trustServerCertificate: true
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+    console.error('❌ Missing SUPABASE_URL or SUPABASE_ANON_KEY in .env');
+    process.exit(1);
+}
+
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+// Test connection on startup
+(async () => {
+    const { error } = await supabase.from('blogs').select('id', { count: 'exact', head: true });
+    if (error) {
+        console.error('❌ Supabase connection failed:', error.message);
+    } else {
+        console.log('✅ Connected to Supabase');
     }
-};
+})();
 
-const poolPromise = new sql.ConnectionPool(dbConfig)
-    .connect()
-    .then(pool => {
-        console.log('✅ Connected to MSSQL');
-        return pool;
-    })
-    .catch(err => {
-        console.error('❌ DB Connection Failed:', err);
-        process.exit(1);
-    });
-
-module.exports = { sql, poolPromise };
+module.exports = supabase;
