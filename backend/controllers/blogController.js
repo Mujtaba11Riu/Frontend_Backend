@@ -2,24 +2,28 @@ const supabase = require('../config/db');
 
 const getAllBlogs = async (req, res) => {
     try {
-        console.log("Fetching all blogs...");
-        
         const { data, error } = await supabase
             .from('blogs')
-            .select('id, summary, created_at');   // sirf summary
+            .select('*')
+            .order('created_at', { ascending: false });
 
-        if (error) {
-            console.error("Supabase error:", error);
-            return res.status(500).json({ error: error.message });
-        }
+        if (error) throw error;
 
-        console.log("Data from Supabase:", data);
-        
-        // Directly return raw data
-        res.json(data);
+        // Format to match frontend expectations
+        const formatted = data.map(blog => ({
+            id: blog.id,
+            title: blog.summary,           // summary as title
+            excerpt: blog.summary,         // summary as excerpt
+            content: blog.content,
+            category: 'General',           // default category
+            pinned: false,                 // default pinned false
+            date: blog.created_at ? new Date(blog.created_at).toISOString().split('T')[0] : null
+        }));
+
+        res.json(formatted);
     } catch (err) {
-        console.error("Catch error:", err);
-        res.status(500).json({ error: err.message });
+        console.error('Error in getAllBlogs:', err.message);
+        res.status(500).json({ error: 'Database error' });
     }
 };
 
@@ -28,7 +32,7 @@ const getBlogById = async (req, res) => {
     try {
         const { data, error } = await supabase
             .from('blogs')
-            .select('id, summary, content, created_at')
+            .select('*')
             .eq('id', id)
             .single();
 
@@ -38,9 +42,19 @@ const getBlogById = async (req, res) => {
             throw error;
         }
 
-        res.json(data);
+        const formatted = {
+            id: data.id,
+            title: data.summary,
+            excerpt: data.summary,
+            content: data.content,
+            category: 'General',
+            pinned: false,
+            date: data.created_at ? new Date(data.created_at).toISOString().split('T')[0] : null
+        };
+
+        res.json(formatted);
     } catch (err) {
-        console.error(err);
+        console.error('Error in getBlogById:', err.message);
         res.status(500).json({ error: 'Database error' });
     }
 };
